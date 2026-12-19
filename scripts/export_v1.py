@@ -18,7 +18,8 @@ for item in catalog['products']:
         entry.pop('flavor', None)
     package = item['defaultUnit'] == 'package'
     factor = item['package']['servings'] if package else 1
-    entry.update(name=legacy_name(item),
+    entry.setdefault('name', legacy_name(item))
+    entry.update(
                  unit=entry.get('unit', 'pack' if package else 'piece'),
                  unitWeightGrams=item['package']['netGrams'] if package else item['serving']['grams'],
                  caloriesPerUnit=item['nutritionPerServing']['kcal'] * factor,
