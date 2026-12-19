@@ -70,5 +70,9 @@ manifest = {
 catalog_v2.verify(base, payload)
 if "--update-v1-manifest" in sys.argv:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+else:
+    saved = json.loads(manifest_path.read_bytes())
+    for key in ("version", "source", "productCount", "checksumSha256"):
+        catalog_v2.check(saved.get(key) == manifest[key], f"v1 manifest の {key} を更新してください")
 print(f"Validated {len(payload['products'])} products")
 print(f"checksum: {checksums}")

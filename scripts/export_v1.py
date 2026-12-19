@@ -1,6 +1,7 @@
 """Project v2 onto the logger format, preserving its legacy product names."""
 from pathlib import Path
 import json
+from catalog_v2 import legacy_name
 
 base = Path(__file__).resolve().parent.parent / 'catalog'
 catalog = json.loads((base / 'v2/products.json').read_bytes())
@@ -17,7 +18,7 @@ for item in catalog['products']:
         entry.pop('flavor', None)
     package = item['defaultUnit'] == 'package'
     factor = item['package']['servings'] if package else 1
-    entry.update(name=item.get('legacyName') or ' '.join(filter(None, (item['brand'], item['productName'], item.get('flavor')))),
+    entry.update(name=legacy_name(item),
                  unit=entry.get('unit', 'pack' if package else 'piece'),
                  unitWeightGrams=item['package']['netGrams'] if package else item['serving']['grams'],
                  caloriesPerUnit=item['nutritionPerServing']['kcal'] * factor,

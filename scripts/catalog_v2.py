@@ -13,6 +13,11 @@ def check(condition, reason):
         raise SystemExit(reason)
 
 
+def legacy_name(item):
+    return item.get('legacyName') or ' '.join(filter(None, (
+        item['brand'], item['productName'], item.get('flavor'))))
+
+
 def verify(base, legacy):
     folder = base / 'catalog/v2'
     data = (folder / 'products.json').read_bytes()
@@ -46,7 +51,7 @@ def verify(base, legacy):
                 check(item.get('notes'), '表示値との差について注記してください')
     index = {p['id']: p for p in items}
     for old in legacy['products']:
-        check(index[old['id']]['legacyName'] == old['name'], '旧名称を保持してください')
+        check(legacy_name(index[old['id']]) == old['name'], '旧名称を保持してください')
     version = catalog['version']
     release = folder / 'releases' / (version + '.json')
     for path in release.parent.glob('*.json'):
