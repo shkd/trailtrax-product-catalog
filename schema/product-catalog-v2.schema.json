@@ -1,0 +1,256 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "version",
+    "updatedAt",
+    "license",
+    "products"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "license": {
+      "const": "CC0-1.0"
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uuid",
+          "id",
+          "manufacturer",
+          "brand",
+          "productName",
+          "category",
+          "package",
+          "serving",
+          "nutritionPerServing",
+          "defaultUnit",
+          "recommendedQuantity",
+          "status",
+          "source",
+          "updatedAt"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1
+          },
+          "productName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "legacyName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "flavor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gtin": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^([0-9]{8}|[0-9]{13})$"
+            }
+          },
+          "category": {
+            "enum": [
+              "meal",
+              "trailFood",
+              "water",
+              "electrolyte",
+              "emergency",
+              "other"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "gel",
+                "bar",
+                "drink",
+                "powder",
+                "tablet",
+                "candy",
+                "nuts",
+                "freezeDried",
+                "retort",
+                "noCook",
+                "caffeine",
+                "glutenFree",
+                "vegan"
+              ]
+            }
+          },
+          "package": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "servings",
+              "netGrams"
+            ],
+            "properties": {
+              "servings": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "netGrams": {
+                "type": "number",
+                "minimum": 0
+              },
+              "grossGrams": {
+                "type": "number",
+                "minimum": 0
+              },
+              "netMl": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "serving": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "grams"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grams": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ml": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "nutritionPerServing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kcal"
+            ],
+            "properties": {
+              "kcal": {
+                "type": "number",
+                "minimum": 0
+              },
+              "proteinG": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fatG": {
+                "type": "number",
+                "minimum": 0
+              },
+              "carbsG": {
+                "type": "number",
+                "minimum": 0
+              },
+              "saltG": {
+                "type": "number",
+                "minimum": 0
+              },
+              "caffeineMg": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sodiumMg": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "defaultUnit": {
+            "enum": [
+              "package",
+              "serving"
+            ]
+          },
+          "recommendedQuantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "active",
+              "discontinued"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "kind",
+              "checkedAt"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://",
+                "format": "uri"
+              },
+              "kind": {
+                "enum": [
+                  "manufacturer",
+                  "label"
+                ]
+              },
+              "checkedAt": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

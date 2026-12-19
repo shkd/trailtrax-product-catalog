@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import hashlib
+import sys
+import catalog_v2
 import json
 from pathlib import Path
 from datetime import datetime, timezone
@@ -65,6 +67,12 @@ manifest = {
     "productCount": len(payload["products"]),
     "checksumSha256": checksums,
 }
-manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+catalog_v2.verify(base, payload)
+if "--update-v1-manifest" in sys.argv:
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+else:
+    saved = json.loads(manifest_path.read_bytes())
+    for key in ("version", "source", "productCount", "checksumSha256"):
+        catalog_v2.check(saved.get(key) == manifest[key], f"v1 manifest の {key} を更新してください")
 print(f"Validated {len(payload['products'])} products")
 print(f"checksum: {checksums}")
